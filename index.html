@@ -4,13 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-    <title>LifeMirror | An AI mirror for your behavior</title>
+    <title>LifeMirror | A Private, Local-First Mirror for Your Habits & Focus</title>
+    <meta name="description" content="LifeMirror is a 100% local-first, offline behavior and focus tracker for Android. Zero accounts, zero cloud servers, pure on-device habit analytics.">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="canonical" href="https://lifemirror.github.io/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lifemirror.github.io/">
+    <meta property="og:title" content="LifeMirror | Private, Local-First Mirror for Your Habits & Focus">
+    <meta property="og:description" content="100% local-first, offline habit and focus tracker for Android. Zero accounts, zero cloud servers, pure on-device habit analytics.">
+    <meta property="og:image" content="https://lifemirror.github.io/images/logo.png">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://lifemirror.github.io/">
+    <meta name="twitter:title" content="LifeMirror | Private, Local-First Habit Mirror">
+    <meta name="twitter:description" content="100% local-first, offline habit and focus tracker for Android. Zero accounts, zero cloud servers.">
+    <meta name="twitter:image" content="https://lifemirror.github.io/images/logo.png">
+
+    <!-- Resource Hints & Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets & Scripts -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tailwind.config.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 </head>
 <body class="antialiased selection:bg-accent selection:text-white">
 
@@ -29,12 +52,37 @@
                 <a href="#problem" class="hover:text-white transition-colors">The Problem</a>
                 <a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a>
                 <a href="#automation" class="hover:text-white transition-colors">Automation</a>
+                <a href="#architecture" class="hover:text-white transition-colors">Why Local-First</a>
                 <a href="#features" class="hover:text-white transition-colors">Insights</a>
                 <a href="#demo" class="hover:text-white transition-colors">Experience</a>
-
             </div>
-            <div class="flex items-center gap-4">
-                <a href="https://play.google.com/store/apps/details?id=com.pieapps.lifemirror" target="_blank" rel="noopener noreferrer" class="glass-panel px-5 py-2 rounded-full text-sm font-semibold hover:bg-white/10 transition-colors">Start Reflecting</a>
+            <div class="flex items-center gap-3">
+                <a href="https://play.google.com/store/apps/details?id=com.pieapps.lifemirror" target="_blank" rel="noopener noreferrer" class="glass-panel px-5 py-2 rounded-full text-sm font-semibold hover:bg-white/10 transition-colors">Get the App</a>
+                <!-- Mobile Hamburger Toggle -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-full glass-panel text-slate-300 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-accent transition-colors" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <svg id="hamburger-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden px-6 pt-3 pb-6 border-b border-white/10 bg-background/95 backdrop-blur-2xl">
+            <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
+                <a href="#problem" class="mobile-nav-link py-1.5 hover:text-white transition-colors">The Problem</a>
+                <a href="#how-it-works" class="mobile-nav-link py-1.5 hover:text-white transition-colors">How It Works</a>
+                <a href="#automation" class="mobile-nav-link py-1.5 hover:text-white transition-colors">Automation</a>
+                <a href="#architecture" class="mobile-nav-link py-1.5 hover:text-white transition-colors">Why Local-First</a>
+                <a href="#features" class="mobile-nav-link py-1.5 hover:text-white transition-colors">Insights</a>
+                <a href="#demo" class="mobile-nav-link py-1.5 hover:text-white transition-colors">Experience</a>
+                <div class="pt-3 border-t border-white/10 flex gap-6 text-xs text-slate-400">
+                    <a href="privacy.html" class="hover:text-white">Privacy Policy</a>
+                    <a href="terms.html" class="hover:text-white">Terms of Service</a>
+                </div>
             </div>
         </div>
     </nav>
@@ -43,18 +91,18 @@
     <section class="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden">
         <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
             <div class="z-10 hero-text">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel text-xs font-medium text-accent-light mb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-panel text-xs font-semibold text-emerald-400 mb-6 border border-emerald-500/30 bg-emerald-500/10">
                     <span class="relative flex h-2 w-2">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
                     </span>
-                    Now in Beta for Android
+                    100% Local-First • Zero Accounts • Android Beta
                 </div>
                 <h1 class="font-display text-5xl md:text-7xl font-extrabold leading-[1.1] tracking-tight mb-6">
-                    Your habits leave patterns.<br><span class="text-gradient">See them.</span>
+                    Your habits leave patterns.<br><span class="text-gradient">See them privately.</span>
                 </h1>
                 <p class="text-lg text-slate-400 mb-8 max-w-xl leading-relaxed">
-                    LifeMirror automatically detects behavior patterns, focus cycles, distractions, and routines so you can understand yourself instead of guessing. An AI mirror for your real behavior.
+                    LifeMirror runs entirely on your device to detect behavior patterns, focus cycles, and distraction triggers. Zero accounts, no cloud servers, and complete data sovereignty. A private mirror for your authentic life.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 mb-12">
                     <a href="https://play.google.com/store/apps/details?id=com.pieapps.lifemirror" target="_blank" rel="noopener noreferrer" class="bg-white text-black px-8 py-4 rounded-full font-semibold text-center hover:bg-slate-200 transition-colors flex items-center justify-center gap-2">
@@ -69,6 +117,11 @@
 
             <!-- Hero Interactive Mockup -->
             <div class="relative w-full max-w-[400px] mx-auto hero-mockup flex flex-col gap-5 z-10">
+                <div class="flex justify-end">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold uppercase tracking-wider text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> 100% On-Device Hive DB
+                    </span>
+                </div>
                 <div class="glass-panel p-5 rounded-2xl border border-accent/30 bg-accent/10 shadow-lg transform -rotate-2 hover:rotate-0 transition-transform cursor-default">
                     <div class="flex items-center gap-2 mb-2">
                         <span class="text-accent">✧</span>
@@ -101,7 +154,7 @@
         <div class="max-w-5xl mx-auto px-6 text-center gs-reveal">
             <h2 class="font-display text-3xl md:text-5xl font-bold mb-6">Most people don’t know where their life actually goes.</h2>
             <p class="text-slate-400 text-xl leading-relaxed mb-16 max-w-3xl mx-auto">
-                You sit down with an intention. An hour passes. You've checked four apps, lost your train of thought, and feel busy without having made progress. The gap between your intentions and reality is hidden in your daily habits.
+                You sit down with an intention. An hour passes. You've checked four apps, lost your train of thought, and feel busy without having made progress. Worse yet, conventional tracking tools force you to surrender your private habits to remote cloud servers.
             </p>
             
             <div class="grid md:grid-cols-3 gap-6 text-left">
@@ -116,9 +169,9 @@
                     <p class="text-slate-400 text-base">Feeling constantly busy all day, but ending the night realizing nothing truly meaningful was completed.</p>
                 </div>
                 <div class="glass-panel p-8 rounded-3xl border border-white/5">
-                    <div class="text-blue-400 mb-4 text-3xl">🧩</div>
-                    <h3 class="font-bold text-xl mb-3 text-white">Fragmented Focus</h3>
-                    <p class="text-slate-400 text-base">Losing your train of thought repeatedly because you don't realize what triggers your loss of concentration.</p>
+                    <div class="text-emerald-400 mb-4 text-3xl">🛡️</div>
+                    <h3 class="font-bold text-xl mb-3 text-white">Cloud Surveillance</h3>
+                    <p class="text-slate-400 text-base">Other productivity apps store your behavioral logs, timestamps, and intimate routines on company databases.</p>
                 </div>
             </div>
         </div>
@@ -128,8 +181,8 @@
     <section id="transformation" class="py-24 border-t border-white/5 relative">
         <div class="max-w-6xl mx-auto px-6 gs-reveal">
             <div class="text-center mb-16">
-                <h2 class="font-display text-3xl md:text-5xl font-bold mb-4">A mirror for your real behavior.</h2>
-                <p class="text-slate-400 text-lg">Stop guessing how you spend your time. Start understanding it.</p>
+                <h2 class="font-display text-3xl md:text-5xl font-bold mb-4">A private mirror for your real behavior.</h2>
+                <p class="text-slate-400 text-lg">Stop guessing how you spend your time. Start understanding it on your own terms.</p>
             </div>
             
             <div class="grid md:grid-cols-2 gap-8">
@@ -137,20 +190,20 @@
                 <div class="glass-panel p-10 rounded-3xl border border-red-500/20 bg-red-500/5 transition-transform hover:-translate-y-1">
                     <h3 class="text-2xl font-bold text-red-400 mb-8 flex items-center gap-3">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Before LifeMirror
+                        Other Productivity Apps
                     </h3>
                     <ul class="space-y-6">
                         <li class="flex items-start gap-4 text-slate-300 text-lg">
-                            <span class="text-red-400 mt-1 font-bold">✗</span> Guessing where your time and energy went
+                            <span class="text-red-400 mt-1 font-bold">✗</span> Handing intimate daily habits to remote cloud servers
                         </li>
                         <li class="flex items-start gap-4 text-slate-300 text-lg">
-                            <span class="text-red-400 mt-1 font-bold">✗</span> Losing hours to unconscious scrolling habits
+                            <span class="text-red-400 mt-1 font-bold">✗</span> Forced accounts, passwords, and recurring tracking fees
                         </li>
                         <li class="flex items-start gap-4 text-slate-300 text-lg">
-                            <span class="text-red-400 mt-1 font-bold">✗</span> Scattered focus and heavily fragmented attention
+                            <span class="text-red-400 mt-1 font-bold">✗</span> Scattered focus and losing hours to unconscious scrolling
                         </li>
                         <li class="flex items-start gap-4 text-slate-300 text-lg">
-                            <span class="text-red-400 mt-1 font-bold">✗</span> Endless manual self-tracking and journaling effort
+                            <span class="text-red-400 mt-1 font-bold">✗</span> Tedious manual self-tracking with zero true data privacy
                         </li>
                     </ul>
                 </div>
@@ -160,11 +213,11 @@
                     <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent pointer-events-none"></div>
                     <h3 class="text-2xl font-bold text-emerald-400 mb-8 flex items-center gap-3 relative z-10">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        After LifeMirror
+                        LifeMirror (100% Local-First)
                     </h3>
                     <ul class="space-y-6 relative z-10">
                         <li class="flex items-start gap-4 text-slate-100 text-lg">
-                            <span class="text-emerald-400 mt-1 font-bold">✓</span> Clear, personalized behavioral insights
+                            <span class="text-emerald-400 mt-1 font-bold">✓</span> 100% Device-Local: Zero accounts, zero cloud servers
                         </li>
                         <li class="flex items-start gap-4 text-slate-100 text-lg">
                             <span class="text-emerald-400 mt-1 font-bold">✓</span> Deep awareness of your specific distraction triggers
@@ -173,7 +226,7 @@
                             <span class="text-emerald-400 mt-1 font-bold">✓</span> Working in harmony with your natural focus cycles
                         </li>
                         <li class="flex items-start gap-4 text-slate-100 text-lg">
-                            <span class="text-emerald-400 mt-1 font-bold">✓</span> Automatic reflection, zero manual journaling required
+                            <span class="text-emerald-400 mt-1 font-bold">✓</span> Automatic on-device logging, you own and export your data
                         </li>
                     </ul>
                 </div>
@@ -197,14 +250,14 @@
                 <div class="glass-panel p-10 rounded-[2rem] text-center relative z-10 gs-reveal">
                     <div class="w-20 h-20 mx-auto rounded-full bg-accent/20 text-accent flex items-center justify-center text-3xl font-display font-bold mb-8 border border-accent/30 shadow-[0_0_20px_rgba(139,92,246,0.2)]">1</div>
                     <h3 class="text-2xl font-bold mb-4 text-white font-display">It Observes</h3>
-                    <p class="text-slate-400 leading-relaxed">LifeMirror silently notices your digital behavior, app usage, and context in the background without requiring any manual logging from you.</p>
+                    <p class="text-slate-400 leading-relaxed">LifeMirror silently notices your digital behavior, app usage, and context natively in the background without sending any data off your phone.</p>
                 </div>
                 
                 <!-- Step 2 -->
                 <div class="glass-panel p-10 rounded-[2rem] text-center relative z-10 gs-reveal delay-100">
                     <div class="w-20 h-20 mx-auto rounded-full bg-secondary/20 text-secondary flex items-center justify-center text-3xl font-display font-bold mb-8 border border-secondary/30 shadow-[0_0_20px_rgba(59,130,246,0.2)]">2</div>
-                    <h3 class="text-2xl font-bold mb-4 text-white font-display">AI Identifies</h3>
-                    <p class="text-slate-400 leading-relaxed">The system intelligently analyzes your focus cycles, distraction triggers, and daily routines to find the hidden connections you might miss.</p>
+                    <h3 class="text-2xl font-bold mb-4 text-white font-display">Patterns Detected</h3>
+                    <p class="text-slate-400 leading-relaxed">On-device algorithms analyze your focus cycles, distraction triggers, and daily routines to find hidden connections with instant, offline speed.</p>
                 </div>
                 
                 <!-- Step 3 -->
@@ -381,6 +434,95 @@
         </div>
     </section>
 
+    <!-- Why Local-First Architecture -->
+    <section id="architecture" class="py-24 border-t border-white/5 relative bg-gradient-to-b from-black/20 via-accent/5 to-black/20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 gs-reveal">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Local-First by Design
+                </span>
+                <h2 class="font-display text-3xl md:text-5xl font-bold mb-6">Built for privacy, not cloud surveillance</h2>
+                <p class="text-slate-400 text-lg max-w-3xl mx-auto leading-relaxed">
+                    Most habit trackers treat your daily behavior as raw data to feed cloud algorithms. LifeMirror is built on an uncompromising engineering foundation: zero user accounts, device-local binary storage, and full offline autonomy.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1 -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/5 hover:border-emerald-500/30 transition-all duration-300 flex flex-col justify-between gs-reveal group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            🚫
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400 mb-2 block">Zero Signups</span>
+                        <h3 class="text-xl font-bold text-white mb-3">No User Accounts</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            No email, no passwords, and no login forms. Open the app and start reflecting immediately. We never collect your identity.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+                        <span class="text-slate-500">Cloud Account</span>
+                        <span class="font-mono font-bold text-emerald-400">Not Needed</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/5 hover:border-accent/30 transition-all duration-300 flex flex-col justify-between gs-reveal group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 text-accent-light flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            ⚡
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-accent-light mb-2 block">Binary Hive Storage</span>
+                        <h3 class="text-xl font-bold text-white mb-3">Device-Local DB</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Your sessions, intentions, and settings live in high-performance local Hive boxes on your phone. Lightning-fast with zero network delay.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+                        <span class="text-slate-500">Query Latency</span>
+                        <span class="font-mono font-bold text-accent-light">0ms (Local)</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/5 hover:border-blue-500/30 transition-all duration-300 flex flex-col justify-between gs-reveal group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            ✈️
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-blue-400 mb-2 block">100% Autonomous</span>
+                        <h3 class="text-xl font-bold text-white mb-3">Offline Forever</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Fully functional in airplane mode, deep in nature, or when Wi-Fi is switched off. LifeMirror never halts because of network drops.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+                        <span class="text-slate-500">Internet Required</span>
+                        <span class="font-mono font-bold text-blue-400">Zero</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="glass-panel p-8 rounded-3xl border border-white/5 hover:border-orange-500/30 transition-all duration-300 flex flex-col justify-between gs-reveal group">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-orange-500/10 border border-orange-500/20 text-orange-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            📦
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-orange-400 mb-2 block">User-Controlled</span>
+                        <h3 class="text-xl font-bold text-white mb-3">Self-Sovereign Backups</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Export and restore complete JSON/ZIP archives or generate CSV/PDF summaries via the native Android share sheet. You own your backup files.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs">
+                        <span class="text-slate-500">Data Portability</span>
+                        <span class="font-mono font-bold text-orange-400">100% Open</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Features / Outcomes -->
     <section id="features" class="py-24 border-t border-white/5">
         <div class="max-w-6xl mx-auto px-6">
@@ -448,7 +590,7 @@
                 
                 <div class="order-1 md:order-2">
                     <h3 class="font-display text-3xl md:text-4xl font-bold mb-6 leading-tight">Detect hidden behavior patterns</h3>
-                    <p class="text-slate-400 text-lg mb-8 leading-relaxed">Your daily habits leave footprints. The AI connects the dots between your activities to reveal the invisible routines shaping your life, giving you the power to change them.</p>
+                    <p class="text-slate-400 text-lg mb-8 leading-relaxed">Your daily habits leave footprints. LifeMirror connects the dots between your activities to reveal the invisible routines shaping your life, giving you the power to change them.</p>
                     
                     <div class="glass-panel p-6 rounded-2xl border-l-4 border-l-accent bg-accent/5 mt-8 shadow-[0_5px_20px_rgba(139,92,246,0.05)]">
                         <span class="text-xs font-bold text-accent-light uppercase tracking-widest mb-3 block">Insight Discovered</span>
@@ -516,7 +658,7 @@
                 <p class="text-slate-400 max-w-2xl mx-auto text-xl">Watch how LifeMirror seamlessly turns your daily behavior into meaningful personal insights.</p>
             </div>
             
-            <div id="demo-video-trigger" class="relative rounded-[2.5rem] overflow-hidden glass-panel border border-white/10 aspect-video group cursor-pointer shadow-[0_0_60px_rgba(139,92,246,0.15)] gs-reveal transition-transform hover:scale-[1.01] duration-500">
+            <div id="demo-video-trigger" role="button" tabindex="0" aria-label="Watch LifeMirror demo video" class="relative rounded-[2.5rem] overflow-hidden glass-panel border border-white/10 aspect-video group cursor-pointer shadow-[0_0_60px_rgba(139,92,246,0.15)] gs-reveal transition-transform hover:scale-[1.01] focus:outline-none focus:ring-2 focus:ring-accent duration-500">
                 <!-- Placeholder for video -->
                 <div class="absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center p-8 text-center">
                     <div class="w-24 h-24 rounded-full bg-accent/20 flex items-center justify-center backdrop-blur-md group-hover:scale-110 group-hover:bg-accent/30 transition-all duration-300 border border-accent/50 mb-10 shadow-[0_0_30px_rgba(139,92,246,0.3)]">
@@ -526,7 +668,7 @@
                     <div class="flex flex-col md:flex-row items-center gap-4 md:gap-6 text-sm font-bold text-slate-400 uppercase tracking-widest">
                         <span class="bg-white/5 px-4 py-2 rounded-lg">1. Behavior Happens</span> 
                         <span class="hidden md:inline text-slate-600">→</span>
-                        <span class="bg-white/5 px-4 py-2 rounded-lg">2. AI Interprets</span> 
+                        <span class="bg-white/5 px-4 py-2 rounded-lg">2. Patterns Revealed</span> 
                         <span class="hidden md:inline text-slate-600">→</span>
                         <span class="text-accent-light bg-accent/10 border border-accent/20 px-4 py-2 rounded-lg shadow-[0_0_15px_rgba(139,92,246,0.2)]">3. Insight Appears</span>
                     </div>
@@ -545,24 +687,24 @@
                 <svg class="w-10 h-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
             </div>
             <h2 class="font-display text-3xl md:text-5xl font-bold mb-6">Your life is yours. Keep it that way.</h2>
-            <p class="text-slate-400 text-xl mb-16 max-w-3xl mx-auto">We believe true self-awareness shouldn't cost you your privacy. LifeMirror is built on a local-first philosophy with uncompromising security.</p>
+            <p class="text-slate-400 text-xl mb-16 max-w-3xl mx-auto">We believe true self-awareness shouldn't cost you your privacy. LifeMirror is built on a 100% local-first philosophy with uncompromising security.</p>
             
             <div class="grid sm:grid-cols-2 gap-6 text-left">
                 <div class="glass-panel p-8 rounded-[2rem]">
                     <h4 class="font-bold text-xl mb-3 text-white">Local Activity Detection</h4>
-                    <p class="text-base text-slate-400">All app usage and physical activity detection is processed entirely on your own device.</p>
+                    <p class="text-base text-slate-400">All app usage, call detection, and physical activity processing happen entirely on your phone hardware.</p>
                 </div>
                 <div class="glass-panel p-8 rounded-[2rem]">
                     <h4 class="font-bold text-xl mb-3 text-white">Zero Content Tracking</h4>
-                    <p class="text-base text-slate-400">We track <em>that</em> you used an app, never <em>what</em> you typed or looked at within it.</p>
+                    <p class="text-base text-slate-400">We track <em>that</em> you used an app, never <em>what</em> you typed, watched, or viewed within it.</p>
                 </div>
                 <div class="glass-panel p-8 rounded-[2rem]">
-                    <h4 class="font-bold text-xl mb-3 text-white">Encrypted Sync</h4>
-                    <p class="text-base text-slate-400">If you opt-in to cloud backups, your data is securely stored and inaccessible to third parties.</p>
+                    <h4 class="font-bold text-xl mb-3 text-white">Zero Cloud Databases</h4>
+                    <p class="text-base text-slate-400">We do not store your timeline on remote servers. You hold complete data ownership with user-controlled JSON/ZIP backups.</p>
                 </div>
                 <div class="glass-panel p-8 rounded-[2rem]">
-                    <h4 class="font-bold text-xl mb-3 text-white">No Manipulative Algorithms</h4>
-                    <p class="text-base text-slate-400">We design for mindful understanding, not addictive engagement. No dark patterns.</p>
+                    <h4 class="font-bold text-xl mb-3 text-white">No Manipulative Surveillance</h4>
+                    <p class="text-base text-slate-400">Zero ad trackers, zero telemetry profiling, and no addictive dark patterns. Designed purely for mindful self-reflection.</p>
                 </div>
             </div>
         </div>
@@ -593,6 +735,7 @@
                 <div>
                     <h4 class="font-bold text-white text-lg mb-6">Product</h4>
                     <ul class="space-y-4 text-slate-400">
+                        <li><a href="#architecture" class="hover:text-accent transition-colors">Why Local-First</a></li>
                         <li><a href="#features" class="hover:text-accent transition-colors">Insights</a></li>
                         <li><a href="#how-it-works" class="hover:text-accent transition-colors">How it Works</a></li>
                         <li><a href="#demo" class="hover:text-accent transition-colors">Experience</a></li>
@@ -602,7 +745,7 @@
                 <div>
                     <h4 class="font-bold text-white text-lg mb-6">Company</h4>
                     <ul class="space-y-4 text-slate-400">
-                        <li><a href="#" class="hover:text-accent transition-colors">About PieApps</a></li>
+                        <li><a href="mailto:vrpieapps@gmail.com" class="hover:text-accent transition-colors">About PieApps</a></li>
                         <li><a href="mailto:vrpieapps@gmail.com" class="hover:text-accent transition-colors">Contact Support</a></li>
                         <li><a href="privacy.html" class="hover:text-accent transition-colors">Privacy Policy</a></li>
                         <li><a href="terms.html" class="hover:text-accent transition-colors">Terms of Service</a></li>
@@ -610,12 +753,11 @@
                 </div>
             </div>
             
-            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-400">
                 <p>&copy; 2026 PieApps. All rights reserved.</p>
                 <div class="flex gap-8 mt-6 md:mt-0">
                     <a href="privacy.html" class="hover:text-white transition-colors">Privacy</a>
                     <a href="terms.html" class="hover:text-white transition-colors">Terms</a>
-                    <a href="#" class="hover:text-white transition-colors">Cookies</a>
                 </div>
             </div>
         </div>
@@ -643,8 +785,10 @@
             // Smooth scrolling for anchor links
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
                     e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
+                    const target = document.querySelector(targetId);
                     if (target) {
                         target.scrollIntoView({
                             behavior: 'smooth',
@@ -677,23 +821,25 @@
                 );
             });
 
-            // Hero Phone Mockup Floating Animation
-            gsap.to(".hero-mockup > div", {
-                y: -10,
-                duration: 2.5,
-                stagger: 0.2,
-                repeat: -1,
-                yoyo: true,
-                ease: "sine.inOut"
-            });
-
+            // Hero Phone Mockup Floating Animation (respecting prefers-reduced-motion)
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!prefersReducedMotion) {
+                gsap.to(".hero-mockup > div", {
+                    y: -10,
+                    duration: 2.5,
+                    stagger: 0.2,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut"
+                });
+            }
 
         });
     </script>
     <!-- Video Lightbox Modal -->
-    <div id="demo-video-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+    <div id="demo-video-modal" role="dialog" aria-modal="true" aria-label="LifeMirror Product Demo Video" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
         <!-- Close button (outside modal frame on tablet/desktop, inside on mobile) -->
-        <button id="close-modal-btn" class="absolute top-6 right-6 text-slate-400 hover:text-white hover:scale-105 p-3 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-200 z-50 cursor-pointer shadow-lg" aria-label="Close video">
+        <button id="close-modal-btn" class="absolute top-6 right-6 text-slate-400 hover:text-white hover:scale-105 p-3 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-200 z-50 cursor-pointer shadow-lg focus:outline-none focus:ring-2 focus:ring-accent" aria-label="Close video">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
             </svg>
@@ -715,7 +861,7 @@
             </div>
 
             <!-- YouTube Iframe Slot -->
-            <iframe id="demo-video-iframe" class="w-full h-full object-cover" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <iframe id="demo-video-iframe" class="w-full h-full object-cover" src="" title="LifeMirror Android Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
     </div>
 

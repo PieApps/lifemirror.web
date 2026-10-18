@@ -22,7 +22,7 @@ body {
 ::-webkit-scrollbar-track { background: #0a0a0f; }
 ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
 
-/* Custom Scrollbar for Simulator viewport & log */
+/* Custom Scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
     width: 4px;
     height: 4px;
@@ -51,42 +51,6 @@ body {
     z-index: 10;
 }
 
-/* Collapsible Raw Activity Log Transition */
-#sim-ddf-collapse-container {
-    max-height: 0;
-    opacity: 0;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease-out, padding 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-#sim-ddf-collapse-container.expanded {
-    max-height: 400px;
-    opacity: 1;
-    padding-top: 1rem !important;
-    padding-bottom: 1rem !important;
-}
-
-/* Button transitions */
-.sim-preset-btn, .sim-tier-btn, .sim-profile-btn, .sim-view-btn {
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.sim-preset-btn:active, .sim-tier-btn:active, .sim-profile-btn:active, .sim-view-btn:active {
-    transform: scale(0.97);
-}
-
-/* Journey progression active states */
-#sim-journey-insight.active, #sim-journey-action.active {
-    text-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
-    transition: all 0.3s ease;
-}
-#sim-journey-insight.active span, #sim-journey-action.active span {
-    border-color: currentColor;
-    background-color: rgba(139, 92, 246, 0.1);
-}
-#sim-journey-action.active span {
-    background-color: rgba(16, 185, 129, 0.1);
-}
-
 /* Hide scrollbars for chrome/safari and firefox while keeping scroll behavior */
 .scrollbar-none {
     scrollbar-width: none; /* Firefox */
@@ -94,14 +58,6 @@ body {
 }
 .scrollbar-none::-webkit-scrollbar {
     display: none; /* Chrome/Safari/Webkit */
-}
-
-/* Smooth tab selector transition */
-.sim-tab-btn {
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.sim-tab-btn:active {
-    transform: scale(0.97);
 }
 
 /* Automation Card Visuals & Animations */
@@ -143,6 +99,19 @@ body {
 
 .group:hover .call-ring-container {
     animation: call-wiggle 1.2s ease-in-out infinite;
+}
+
+.animate-blob {
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-blob {
+        animation: none !important;
+    }
+    .group:hover .call-ring-container {
+        animation: none !important;
+    }
 }
 
 
